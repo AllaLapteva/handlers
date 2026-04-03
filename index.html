@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <title>QR-code</title>
+  <style>
+    .container {
+      display: flex;
+      /* Включаем Flexbox */
+      /* align-items: center; */
+      /* Центрируем элементы по вертикали */
+      gap: 40px;
+      /* Расстояние между колонками */
+      padding: 20px 40px;
+    }
+
+    .header {
+      padding: 20px 40px;
+    }
+
+    .column {
+      flex: 1;
+      /* Обе колонки одинаковой ширины */
+    }
+
+    .column img {
+      max-width: 100%;
+      /* Картинка не вылезает за колонку */
+      height: auto;
+    }
+
+    input {
+      display: block;
+      margin-bottom: 10px;
+      width: 100%;
+      padding: 10px;
+      box-sizing: border-box;
+
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    /* Кнопка */
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: #67b86a;
+      color: white;
+      font-size: 16px;
+      transition: 0.2s;
+    }
+
+    h2 {
+      margin-bottom: 10px;
+    }
+
+    h3 {
+      margin-top: 0;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="header">
+    <h2>Форма генерации QR-кода для визитки</h2>
+  </div>
+
+  <div class="container">
+    <!-- Левая колонка: поля ввода -->
+    <div class="column 1">
+
+      <form action="/submit" method="post">
+
+        <h3>Заполните поля</h3>
+
+        Фамилия:<br>
+        <input type="text" name="lastname" value="{{.User.LastName}}" required>
+
+        Имя:<br>
+        <input type="text" name="firstname" value="{{.User.FirstName}}" required>
+
+        Отчество:<br>
+        <input type="text" name="middlename" value="{{.User.MiddleName}}">
+
+        Предприятие:<br>
+        <input type="text" name="company" value="{{.User.Company}}">
+
+        Должность:<br>
+        <input type="text" name="position" value="{{.User.Position}}">
+
+        Телефон:<br>
+        <input type="text" name="phone" value="{{.User.Phone}}" required><br>
+
+        <!-- Кнопка отправки -->
+        <button type="submit">Сгенерить</button>
+      </form>
+    </div>
+
+    <!-- Правая колонка: картинка -->
+    <div class="column 2">
+      {{if .Result.QRCode}}
+      <h3>QR-code контакта: {{.User.LastName}} {{.User.FirstName}} </h3>
+      <img src="data:image/png;base64,{{.Result.QRCode}}" />
+      {{end}}
+      {{if .Result.Error}}
+      <h3>Ошибка формирования QR-code для контакта: {{.User.LastName}} {{.User.FirstName}} </h3>
+      <p>{{.Error}} </p>
+      {{end}}
+
+    </div>
+  </div>
+</body>
+
+</html>
